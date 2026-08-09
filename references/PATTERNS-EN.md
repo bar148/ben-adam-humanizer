@@ -408,7 +408,7 @@ Citation tokens that leak from chat UIs, and tracking parameters appended to gen
 
 ## Family 9: Rhythm and uniformity
 
-Not a word or phrase problem but the shape of the whole text. This is the strongest detection signal of all, weighted higher than vocabulary in detection research, because structural regularity is harder to mask than a few flagged words. AI prose is metronomic. Human prose has burst and variation. Most of these are `?`: surface them and ask, since changing rhythm is an editorial choice.
+Not a word or phrase problem but the shape of the whole text, and the one that does the most damage to how a piece reads. Fix every flagged word and leave the rhythm metronomic, and the prose is still a slog: uniform sentence length flattens emphasis, because nothing stands out when everything is the same size. Human prose has burst and variation. Most of these are `?`: surface them and ask, since changing rhythm is an editorial choice.
 
 ### 9.1 Sentence-length uniformity
 **Register:** `F? E? M? C?`
@@ -425,7 +425,7 @@ If every paragraph is three to five sentences and the same size, vary it on purp
 ### 9.3 Over-polishing
 **Register:** `F? E? M? C?`
 
-Sanding away every irregularity pushes human writing *toward* the AI statistical profile. Natural disfluency, idiosyncratic word choices, and uneven pacing are what keep text out of the AI class. Do not remove all personality in pursuit of clean prose. Applying every rule at maximum strictness recreates the uniformity you are trying to break.
+Sanding away every irregularity is how you end up with the flat, uniform prose this whole catalog exists to fix. Natural disfluency, idiosyncratic word choices, and uneven pacing are the texture that makes writing sound like a person. Do not remove all personality in pursuit of clean prose. Applying every rule at maximum strictness recreates the uniformity you are trying to break.
 
 ### 9.4 Excessive structure
 **Register:** `F? E✗ M? C✗`
@@ -475,7 +475,7 @@ Two distinct shapes, and both need the same fix, which is to put the information
 
 ## Family 10: Voice and emotion
 
-The family that matters most for personal-brand and viral content. Modern detectors weight emotionally flat tone and low tonal variation heavily. Human writing has a stance, shown (not announced) emotion, and a point of view. AI defaults to neutral and flat.
+The family that matters most for personal-brand and viral content, because it is the difference between a post someone finishes and a post someone scrolls past. Human writing has a stance, shown (not announced) emotion, and a point of view. A model with no stake in the subject defaults to neutral and flat, and flat writing does not hold a reader.
 
 ### 10.1 Emotional flatline
 **Register:** `F✓ E? M✗ C✗`
@@ -545,7 +545,7 @@ The engine is a ruler, not a red pen.
 - **Protect marketing skimmability (register M).** Scannable bullet lists, short lines, and section structure are persuasion tools in sales and social copy. Do not prosify them by default. Fix what is mechanical inside the structure, keep the structure scannable, and stay consistent with how the Hebrew engine would treat the same post.
 - **Persuasive repetition is a device, not always a tell (register M).** Two or three parallel beats that build are intentional sales rhythm. Break only the fully metronomic stacks (four or more identical openings).
 
-Over-polishing human text pushes it *toward* the AI statistical profile. That is the opposite of the goal.
+Over-polishing human text sands off the texture that made it sound human in the first place. That is the opposite of the goal.
 
 ---
 

@@ -2,11 +2,17 @@
 
 **A bilingual humanizer skill: takes AI-written text in Hebrew or English and rewrites it so it reads like a person wrote it.**
 
-Most humanizer skills are English-only. Run one on Hebrew and it does the wrong thing, because Hebrew AI text and English AI text fail in opposite directions. `ben-adam` detects the language of the text and routes it to the matching engine.
+**סקיל הומניזציה דו-לשוני: לוקח טקסט שנכתב על ידי AI, בעברית או באנגלית, ומשכתב אותו שיישמע כאילו בן אדם כתב אותו.**
+
+[עברית](#עברית) · [English](#english)
 
 ---
 
-## Why a router, not one merged catalog
+## English
+
+Most humanizer skills are English-only. Run one on Hebrew and it does the wrong thing, because Hebrew AI text and English AI text fail in opposite directions. `ben-adam` detects the language of the text and routes it to the matching engine.
+
+### Why a router, not one merged catalog
 
 The two catalogs overlap in spirit (em-dash overload, chatbot openers, significance inflation) but the *fixes* are language-specific, and at least one rule is a direct inversion:
 
@@ -16,9 +22,7 @@ The two catalogs overlap in spirit (em-dash overload, chatbot openers, significa
 
 Merging the two lists into one would cross these wires. Routing by language keeps each engine correct.
 
----
-
-## What's in it
+### What's in it
 
 **Hebrew engine** — `references/PATTERNS-HE.md`, `LEXICON-HE.md`, `REGISTER-GUIDE-HE.md`
 
@@ -30,11 +34,9 @@ A mirrored 10-family taxonomy, a 3-tier vocabulary table, the same 4-level regis
 
 **Shared machinery** — `SKILL.md`
 
-Language detection and routing, four modes, the register spine, and six iron rules. `scripts/strip_long_dashes.py` is a deterministic safety net for the zero-em-dash rule.
+Language detection and routing, four modes, the register spine, and the iron rules. `scripts/strip_long_dashes.py` is a deterministic safety net for the zero-em-dash rule.
 
----
-
-## The iron rules
+### The iron rules
 
 These are what make it more than find-and-replace.
 
@@ -52,9 +54,7 @@ These are what make it more than find-and-replace.
 
 **Rule 6 — full scan before declaring clean.** No shortcutting because the text "already reads mostly human".
 
----
-
-## Modes
+### Modes
 
 | Mode | What it does |
 |---|---|
@@ -63,39 +63,31 @@ These are what make it more than find-and-replace.
 | `edit` | Edit a file in place, minimal targeted edits |
 | `embedded` | Output only the finished text, no report — for when another skill calls this one |
 
----
-
-## Voice calibration
+### Voice calibration
 
 Give it a sample of your own writing and it extracts rhythm, habitual openings, vocabulary level, recurring tics, and stance, then matches those instead of imposing a generic "human" style. A rewrite that removes every AI-ism and still reads like a stranger has failed.
 
 The one thing a sample cannot override is Rule 5. If your sample is full of em-dashes, the output still has zero; the skill matches what the dashes were *doing* (an aside, a beat, a self-interruption) using commas, periods, or parentheses.
 
----
-
-## Honesty: signals, not proof
+### Honesty: signals, not proof
 
 These patterns are statistically more common in AI output, but humans on autopilot, under deadline, in an unfamiliar genre, or writing in a second language produce the same shapes. Independent audits of AI detectors found false-positive rates above 60% on non-native English writers (Liang et al., Stanford, 2023).
 
 This is a writing-quality tool, not a verdict. Use it to clean up writing or gauge whether something reads as AI. Never use it as the sole basis for a consequential decision about authorship — academic integrity, hiring, attribution. Worth acting on; not worth ruining someone's day over.
 
----
+### Install
 
-## Install
-
-**As a Claude skill (Cowork / claude.ai):** download `ben-adam.skill` from Releases and save it, or clone this repo into your skills directory.
+**Claude / Cowork:** download [`ben-adam.skill`](ben-adam.skill) from this repo and save it as a skill.
 
 **Claude Code:**
 
 ```bash
-git clone https://github.com/bar148/ben-adam ~/.claude/skills/ben-adam
+git clone https://github.com/bar148/ben-adam-humanizer ~/.claude/skills/ben-adam
 ```
 
 **Manually:** copy `SKILL.md`, `references/`, and `scripts/` into any agent harness that supports skill-style instructions.
 
----
-
-## Usage
+### Usage
 
 Paste text and ask for it in either language:
 
@@ -107,6 +99,96 @@ fix the AI-isms in draft.md directly     # edit mode
 ```
 
 It also fires without an explicit request when text shows AI fingerprints: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes.
+
+---
+
+## עברית
+
+רוב סקילי ההומניזציה עובדים באנגלית בלבד. מפעילים אותם על עברית והם עושים את הדבר הלא נכון, כי טקסט AI בעברית וטקסט AI באנגלית נכשלים בכיוונים הפוכים. `ben-adam` מזהה את שפת הטקסט ומנתב אותה למנוע המתאים.
+
+### למה ראוטר ולא קטלוג ממוזג
+
+שני הקטלוגים חופפים ברוחם (עודף מקף ארוך, פתיחי צ'אטבוט, ניפוח חשיבות) אבל **התיקונים** תלויי שפה, ולפחות כלל אחד הוא היפוך ישיר:
+
+| | טקסט AI באנגלית | טקסט AI בעברית |
+|---|---|---|
+| **האוגד** | *בורח* ממנו: "serves as", "boasts" | *מנפח* אותו: "מהווה", "משמש", "הינו" |
+
+מיזוג שתי הרשימות לאחת היה מצליב את החוטים האלה. ניתוב לפי שפה שומר על כל מנוע נכון.
+
+### מה יש בפנים
+
+**המנוע העברי** — `references/PATTERNS-HE.md`, `LEXICON-HE.md`, `REGISTER-GUIDE-HE.md`
+
+טקסונומיה בת עשר משפחות שנבנתה לעברית, לא תורגמה אליה: תרגום נסתר (אידיומים אנגליים שהוקלקו לעברית), ניפוח, פלסטיק תחבירי, ריטואלים של שיח, טון שירות, טיפוגרפיה, מגדר ומספר, שאריות ג'נרוט, קצב ואחידות, קול ורגש. בנוסף מערכת משלב עברית בת ארבע רמות (רשמי / מאמר / פוסט / דיבורי), "כלל הספק" לדפוסים תלויי הקשר, וטיפול במין ומספר.
+
+**המנוע האנגלי** — `references/PATTERNS-EN.md`
+
+טקסונומיה מקבילה בת עשר משפחות, טבלת אוצר מילים בשלוש דרגות, אותו שדרת משלב, דרגות עדיפות (P0/P1/P2) לטריאז' של מסמכים ארוכים, ופרופילי קול אופציונליים.
+
+### כללי הברזל
+
+אלה מה שהופך את זה ליותר מ-find and replace.
+
+**כלל 0 — לעולם לא להמציא תוכן.** השכתוב לא יכיל עובדה, שם, מספר, תאריך, ציטוט או מקור שלא היו במקור. הכלל הזה גובר על כל השאר, כי זה הכשל היחיד שמעבר שני לא יכול לתקן: להשאיר AI-ism בפנים עושה את הטקסט גרוע יותר, אבל להמציא מספר עושה את הכותב טועה בפומבי. כשהגרסה הכנה חלשה יותר בגלל שחסר פרט אמיתי, הסקיל אומר את זה ומבקש אותו.
+
+**כלל 1 — לשאול על דפוסים תלויי הקשר.** דפוסים שמסומנים `?` במשלב הנוכחי הם שיקול דעת. הסקיל מצטט את הטקסט ושואל במקום לתקן אוטומטית.
+
+**כלל 2 — מעבר ביקורת שני, חובה.** אחרי השכתוב, לקרוא שוב ולענות במפורש על שתי שאלות: האם הומצא משהו, והאם משהו עדיין נשמע כמו AI.
+
+**כלל 3 — פטור התייחסות עצמית.** כשהטקסט **עוסק** בכתיבת AI, לא לסמן את הציטוטים הממחישים.
+
+**כלל 4 — לא לתקן יתר על המידה כתיבה אנושית.** ייפוי יתר דוחף את הטקסט חזרה **לכיוון** הפרופיל הסטטיסטי של AI, וזה ההפך מהמטרה. שני המנועים נושאים רשימת הגנה מפורשת של סימני כתיבה אנושית.
+
+**כלל 5 — אפס מקפים ארוכים בפלט עברי, מוחלט.** לא שיקול דעת, ולא ניתן לביטול על ידי דוגמת כתיבה. הומניזר שמכריז על המקף הארוך כתל מספר אחת של AI לא יכול לפלוט אחד כזה בעצמו.
+
+**כלל 6 — סריקה מלאה לפני שמכריזים שנקי.** בלי קיצורי דרך כי הטקסט "כבר נקרא בעיקר אנושי".
+
+### מצבים
+
+| מצב | מה הוא עושה |
+|---|---|
+| `rewrite` (ברירת מחדל) | לסמן, לשכתב, לבקר, לדווח |
+| `detect` | לסמן בלבד, בלי שכתוב |
+| `edit` | לערוך קובץ במקום, עריכות מינימליות וממוקדות |
+| `embedded` | פלט של הטקסט המוגמר בלבד, בלי דוח, לשימוש כשסקיל אחר קורא לזה |
+
+### כיול קול
+
+נותנים לו דוגמה מהכתיבה שלכם והוא מחלץ ממנה קצב, פתיחות הרגליות, רמת אוצר מילים, טיקים חוזרים ועמדה, ואז מתאים את עצמו אליהם במקום לכפות סגנון "אנושי" גנרי. שכתוב שהסיר כל AI-ism ועדיין נקרא כמו זר, נכשל.
+
+הדבר היחיד שדוגמה לא יכולה לעקוף הוא כלל 5. אם הדוגמה שלכם מלאה במקפים ארוכים, בפלט עדיין יהיו אפס. הסקיל מתאים את **התפקוד** שהמקפים עשו (הערת אגב, פאוזה, קטיעה עצמית) באמצעות פסיקים, נקודות או סוגריים.
+
+### כנות: אותות, לא הוכחה
+
+הדפוסים האלה שכיחים יותר סטטיסטית בפלט של AI, אבל בני אדם על טייס אוטומטי, תחת דדליין, בז'אנר לא מוכר, או שכותבים בשפה שנייה, מייצרים בדיוק את אותן צורות. בדיקות עצמאיות של גלאי AI מצאו שיעורי false positive של מעל 60% אצל כותבים שאנגלית אינה שפת אמם (Liang et al., Stanford, 2023).
+
+זה כלי לאיכות כתיבה, לא פסק דין. השתמשו בו כדי לנקות כתיבה או להעריך אם משהו נקרא כמו AI. לעולם לא כבסיס יחיד להחלטה בעלת השלכות לגבי מי כתב טקסט, לא ביושרה אקדמית, לא בגיוס ולא בייחוס. שווה לפעול לפיו, לא שווה להרוס למישהו את היום בגללו.
+
+### התקנה
+
+**Claude / קוורק:** להוריד את [`ben-adam.skill`](ben-adam.skill) מהריפו ולשמור כסקיל.
+
+**Claude Code:**
+
+```bash
+git clone https://github.com/bar148/ben-adam-humanizer ~/.claude/skills/ben-adam
+```
+
+**ידנית:** להעתיק את `SKILL.md`, `references/` ו-`scripts/` לכל סביבת סוכן שתומכת בהוראות בסגנון סקיל.
+
+### שימוש
+
+מדביקים טקסט ומבקשים, בכל אחת מהשפות:
+
+```
+תעשה הומניזציה לפוסט הזה
+תנקה AI מהטקסט הזה
+רק תסמן, אל תשכתב              # מצב detect
+תנקה את draft.md ישירות         # מצב edit
+```
+
+הוא נדלק גם בלי בקשה מפורשת כשהטקסט מראה טביעות אצבע של AI: עודף מקף ארוך, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", פתיחי צ'אטבוט, ערימת האשטגים, מרכאות גרמניות נמוכות.
 
 ---
 

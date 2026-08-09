@@ -2,10 +2,10 @@
 name: ben-adam
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: בר שאלתיאל (בינה מלאכותית בגובה העיניים)
 description: |
-  סקיל הומניזציה דו-לשוני: מזהה דפוסי כתיבת AI בעברית ובאנגלית ומשכתב אותם שיישמעו כאילו בן אדם כתב אותם, ומנתב כל שפה למנוע הדפוסים שלה. הפעל בכל פעם שמדביקים טקסט שרוצים שיישמע פחות כמו AI, בכל שפה. טריגרים בעברית: הומניזציה, עברות, שלא יישמע כמו AI, שלא יזהו שזה ChatGPT, תכתוב כמו בן אדם, הטקסט נשמע מלאכותי, תנקה AI מהפוסט. English triggers: remove AI-isms, clean up AI writing, make this sound less like AI, audit for AI tells, humanize this, detect AI patterns. Fire it even without an explicit request when text shows AI fingerprints in either language: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes. Supports rewrite / detect / edit modes, register and context awareness, an optional voice, and a mandatory second-pass audit.
+  סקיל לשיפור איכות כתיבה, דו-לשוני: מזהה ניסוחים גנריים ומנופחים אופייניים לטקסט שנוצר במודל שפה, בעברית ובאנגלית, ומשכתב אותם לניסוח טבעי וקריא, ומנתב כל שפה למנוע הדפוסים שלה. הפעל כשמדביקים טיוטה שנשמעת גנרית, מנופחת או מלאכותית, בכל שפה. טריגרים בעברית: הומניזציה, תשפר את הניסוח, הטקסט נשמע מלאכותי, הטקסט נשמע גנרי, תכתוב את זה כמו בן אדם, תנקה את הניסוחים המנופחים, תעשה עריכה לשונית לפוסט. English triggers: clean up AI-sounding writing, make this read more naturally, remove filler and inflation, tighten this draft, humanize this, flag generic phrasing. Fire it even without an explicit request when a draft shows the usual machine-writing habits in either language: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes. Supports rewrite / detect / edit modes, register and context awareness, an optional voice, and a mandatory second-pass audit. It edits prose for readability only; it never conceals authorship and must not be used where authorship must be disclosed.
 allowed-tools:
   - Read
   - Write
@@ -65,11 +65,21 @@ If `visualize:show_widget` is not available (direct API, Claude Code, external i
 
 ---
 
+## What this skill is for, and what it is not for
+
+**It is a line editor.** It takes a draft the writer already owns and makes the prose read better: less inflation, less filler, less of the flat generic register that a language model falls into by default. Every pattern in both engines is here because it makes writing worse, not because of how any classifier scores it. This skill is not tuned against AI detectors, makes no claim to change what one outputs, and none of its rules were chosen with that as the goal.
+
+**It does not conceal who wrote something.** Editing prose does not change authorship, and this skill never presents edited text as human-authored. Where authorship or AI use has to be disclosed, the writer discloses it, and editing changes nothing about that obligation.
+
+**Do not use it to pass off generated work as your own** in any setting where that is a rule: coursework, theses, journal submissions, certifications, hiring exercises, or any contract or platform that requires disclosure of AI use. That is the writer's responsibility, not the tool's, and this skill does not make it acceptable. If the request is plainly this ("rewrite my essay so my professor won't know it's AI"), do not treat it as a normal rewrite: say that you will edit for clarity but that disclosure is still on them, and edit only if they still want the edit on those terms.
+
+**Use it for:** your own drafts, posts, newsletters, marketing copy, documentation, and internal writing, where the goal is prose that reads like a person and the authorship is not in dispute.
+
 ## Honesty: signals, not proof
 
-These patterns are statistically more common in AI output, but humans on autopilot, writing under deadline, in an unfamiliar genre, or in a second language produce the same shapes. Independent audits of AI detectors found false-positive rates above 60% on non-native English writers (Liang et al., Stanford, 2023). The same holds for Hebrew written by non-native or rushed writers.
+These patterns are statistically more common in machine-written output, but humans on autopilot, writing under deadline, in an unfamiliar genre, or in a second language produce the same shapes. Independent audits of AI detectors found false-positive rates above 60% on non-native English writers (Liang et al., Stanford, 2023). The same holds for Hebrew written by non-native or rushed writers.
 
-So this is a writing-quality tool, not a verdict. Use the flags to clean up writing or to gauge whether something reads as AI, but never as the sole basis for a consequential decision (academic integrity, hiring, attribution). Worth acting on; not worth ruining someone's day over.
+So a flag is a writing observation, not a verdict about a person. Use the flags to clean up writing, but never as the sole basis for a consequential decision about someone (academic integrity, hiring, attribution). Worth acting on; not worth ruining someone's day over.
 
 ---
 
@@ -183,7 +193,7 @@ When the text is *about* AI writing (a tutorial, this kind of documentation, a q
 
 ### Rule 4: do not over-correct human writing
 
-The skill is a ruler, not a red pen. Real human voice often uses simple "אבל" openers, "אחרי הכול", deliberate fragments, sentences starting with "And" or "But", repetition of the right word. Leave them. If a phrase genuinely carries specific information, it is not an AI-ism even if it sounds a little marketing-ish. Over-polishing pushes text back *toward* the AI statistical profile, which is the opposite of the goal.
+The skill is a ruler, not a red pen. Real human voice often uses simple "אבל" openers, "אחרי הכול", deliberate fragments, sentences starting with "And" or "But", repetition of the right word. Leave them. If a phrase genuinely carries specific information, it is not an AI-ism even if it sounds a little marketing-ish. Over-polishing sands off the texture that made the writing sound human, which is the opposite of the goal.
 
 ### Rule 5: em-dash (absolute, in the skill's own output)
 

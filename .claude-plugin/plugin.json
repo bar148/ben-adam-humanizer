@@ -1,11 +1,18 @@
 {
   "name": "ben-adam",
-  "version": "1.1.0",
-  "description": "Bilingual humanizer for Hebrew and English. Detects AI writing patterns and rewrites them so the text reads like a person wrote it, routing each language to its own pattern engine.",
+  "version": "1.2.0",
+  "description": "Bilingual line editor for Hebrew and English. Flags generic, inflated, machine-sounding phrasing in a draft and rewrites it to read naturally, routing each language to its own pattern engine.",
   "author": {
     "name": "בר שאלתיאל",
     "url": "https://github.com/bar148/ben-adam-humanizer"
   },
   "license": "MIT",
-  "keywords": ["humanizer", "hebrew", "writing", "ai-detection", "editing"]
+  "keywords": [
+    "humanizer",
+    "hebrew",
+    "writing",
+    "line-editing",
+    "writing-quality",
+    "editing"
+  ]
 }

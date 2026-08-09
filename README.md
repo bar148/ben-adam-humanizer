@@ -88,7 +88,7 @@ This is a writing-quality tool, not a verdict. Use it to clean up writing or gau
 **Claude Code:**
 
 ```bash
-git clone https://github.com/USERNAME/ben-adam ~/.claude/skills/ben-adam
+git clone https://github.com/bar148/ben-adam ~/.claude/skills/ben-adam
 ```
 
 **Manually:** copy `SKILL.md`, `references/`, and `scripts/` into any agent harness that supports skill-style instructions.

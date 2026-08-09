@@ -4,7 +4,7 @@
   "description": "Bilingual humanizer for Hebrew and English. Detects AI writing patterns and rewrites them so the text reads like a person wrote it, routing each language to its own pattern engine.",
   "author": {
     "name": "בר שאלתיאל",
-    "url": "https://github.com/bar148/ben-adam"
+    "url": "https://github.com/bar148/ben-adam-humanizer"
   },
   "license": "MIT",
   "keywords": ["humanizer", "hebrew", "writing", "ai-detection", "editing"]

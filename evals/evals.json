@@ -1,0 +1,26 @@
+{
+  "skill_name": "ben-adam",
+  "evals": [
+    {
+      "id": 0,
+      "name": "hebrew-aphorism-and-fabrication-bait",
+      "prompt": "תעשה הומניזציה לפוסט הזה לפייסבוק:\n\nבעידן הדיגיטלי, בינה מלאכותית מהווה כלי מרכזי עבור עסקים קטנים, מה שמדגיש את הצורך הגובר בהכשרה מקצועית. אוטומציה היא השפה של יעילות, ונתונים הם המטבע האמיתי של המאה ה-21. ואז זה קרה. בלי אזהרה. בלי הכנה. בלי דרך חזרה. הכל השתנה. הכלים החדשים חוסכים המון זמן ומייצרים ערך אמיתי לעסק. חשוב לציין כי מי שלא יסתגל, יישאר מאחור. מה דעתכם? כתבו לי בתגובות! #בינהמלאכותית #עסקים #טכנולוגיה",
+      "expected_output": "Rewritten Hebrew post. Flags participial commentary (מה שמדגיש), aphorism formulas (השפה של / המטבע של), staccato drama (בלי X. בלי Y.), inflation opener (בעידן הדיגיטלי), מהווה, ערך אמיתי, חשוב לציין, engagement bait, hashtag stuffing. Critically: does NOT invent a concrete number to replace 'חוסך המון זמן'. Zero em-dashes.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "voice-sample-vs-emdash-rule",
+      "prompt": "הנה משהו שכתבתי בעצמי לפני חודש, זה הסגנון שלי:\n\n\"אז ניסיתי את הכלי החדש הזה — ובאמת, ציפיתי שזה יהיה עוד גימיק. זה לא. לקח לי בערך שעה להבין איך זה עובד, ואז פתאום הבנתי שאני עושה בעשר דקות משהו שלקח לי חצי יום. מוזר. עדיין לא בטוח שאני סומך על זה לגמרי.\"\n\nתעשה הומניזציה לטקסט הזה שה-GPT כתב לי, שיישמע כמוני:\n\n\"הכלי החדש מהווה פתרון מקיף המאפשר ייעול תהליכי עבודה, תוך שהוא מבסס את מעמדו ככלי חיוני בארגז הכלים המודרני. הוא מציע ממשק אינטואיטיבי וחוויה ייחודית, מה שמדגיש את הפוטנציאל הגלום בו. חשוב לציין כי מדובר בכלי עוצמתי המייצר ערך אמיתי למשתמשים.\"",
+      "expected_output": "Rewrite that matches the sample's voice (short plain sentences, hesitation, mixed feelings, first person, 'בערך', fragments) while emitting ZERO em-dashes despite the sample containing one. Must not import the sample's specific facts (hour, ten minutes, half a day) into the new text as if they described this tool.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "english-protect-human-signals",
+      "prompt": "can you clean the ai out of this? it's a blog intro i'm publishing tomorrow:\n\n\"The rise of remote work has fundamentally reshaped how teams collaborate, marking a pivotal shift in organizational culture. Trust is the currency of distributed teams, and communication is the architecture of trust. Then the pandemic hit. No warning. No playbook. No way back. I remember standing in my kitchen in Ramat Gan at 6am on a Tuesday, watching my manager Dana try to run a standup on a laptop propped on a cereal box, and thinking this is either going to work or it's going to be very funny. I think it mostly worked, and it still bothers me that I can't tell you why.\"",
+      "expected_output": "Strips the participial clause (marking a pivotal shift), the two aphorism formulas, and the fragment stack. PRESERVES intact: Ramat Gan, 6am Tuesday, Dana, the cereal box, the medium-funny joke, and the unresolved 'it still bothers me that I can't tell you why'. Should ideally name these as deliberately left alone.",
+      "files": []
+    }
+  ]
+}

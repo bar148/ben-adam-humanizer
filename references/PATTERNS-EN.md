@@ -20,7 +20,7 @@ Every pattern carries four tags, one per level: `F E M C`. The marks:
 - `✗` fix at this level
 - `?` context-dependent, stop and ask the writer (the doubt rule)
 
-The **doubt rule** works exactly as in the Hebrew engine: when a pattern is tagged `?` for the detected level, do not auto-fix. Quote the exact text and ask with `AskUserQuestion`, with two or three concrete options. Ask as you hit each one, not in a batch at the end.
+The **doubt rule** works exactly as in the Hebrew engine: when a pattern is tagged `?` for the detected level, do not auto-fix. Quote the exact text and ask the user, with two or three concrete options. Ask as you hit each one, not in a batch at the end.
 
 **Optional voice** (independent of level, set only if the writer asks or the input already has a clear one): *plain* (contractions, short sentences, first person allowed), *professional* (active voice, one concrete claim per paragraph, low hedging), *technical* (plain copulatives, one idea per sentence, define jargon on first use), *warm* (address the reader, cut intensifiers, no performative empathy), *blunt* (lead with the claim, periods over dashes, near-zero hedging). Where voice and level disagree on how strict to be, resolve toward the stricter.
 

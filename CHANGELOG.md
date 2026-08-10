@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.1
+
+Bugfix. 1.3.0 could not be installed as a Claude skill: the `description` field was 1067 characters against a 1024 limit, so the loader rejected the file with `field 'description' in SKILL.md must be at most 1024 characters`.
+
+The closing sentence of the description — "It edits prose for readability only; it never conceals authorship and must not be used where authorship must be disclosed" — has been removed. It carried no trigger value and it duplicated the Scope section in the body, which states the same limits at length. The description is now 944 characters. Every trigger phrase, Hebrew and English, is unchanged.
+
+Nothing else changed. Same engines, same rules, same portability behaviour as 1.3.0.
+
+**1.3.0 is unusable as a Claude skill. Use this version instead.**
+
 ## 1.3.0
 
 Portability pass. The skill now installs and runs unchanged on any host that reads a `SKILL.md`, not just Claude. Not one line of the Hebrew or English engines changed.

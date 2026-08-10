@@ -1,9 +1,9 @@
 ---
 name: ben-adam
-version: 1.3.0
+version: 1.3.1
 license: MIT
 description: |
-  סקיל לשיפור איכות כתיבה, דו-לשוני: מזהה ניסוחים גנריים ומנופחים אופייניים לטקסט שנוצר במודל שפה, בעברית ובאנגלית, ומשכתב אותם לניסוח טבעי וקריא, ומנתב כל שפה למנוע הדפוסים שלה. הפעל כשמדביקים טיוטה שנשמעת גנרית, מנופחת או מלאכותית, בכל שפה. טריגרים בעברית: הומניזציה, תשפר את הניסוח, הטקסט נשמע מלאכותי, הטקסט נשמע גנרי, תכתוב את זה כמו בן אדם, תנקה את הניסוחים המנופחים, תעשה עריכה לשונית לפוסט. English triggers: clean up AI-sounding writing, make this read more naturally, remove filler and inflation, tighten this draft, humanize this, flag generic phrasing. Fire it even without an explicit request when a draft shows the usual machine-writing habits in either language: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes. Supports rewrite / detect / edit modes, register and context awareness, an optional voice, and a mandatory second-pass audit. It edits prose for readability only; it never conceals authorship and must not be used where authorship must be disclosed.
+  סקיל לשיפור איכות כתיבה, דו-לשוני: מזהה ניסוחים גנריים ומנופחים אופייניים לטקסט שנוצר במודל שפה, בעברית ובאנגלית, ומשכתב אותם לניסוח טבעי וקריא, ומנתב כל שפה למנוע הדפוסים שלה. הפעל כשמדביקים טיוטה שנשמעת גנרית, מנופחת או מלאכותית, בכל שפה. טריגרים בעברית: הומניזציה, תשפר את הניסוח, הטקסט נשמע מלאכותי, הטקסט נשמע גנרי, תכתוב את זה כמו בן אדם, תנקה את הניסוחים המנופחים, תעשה עריכה לשונית לפוסט. English triggers: clean up AI-sounding writing, make this read more naturally, remove filler and inflation, tighten this draft, humanize this, flag generic phrasing. Fire it even without an explicit request when a draft shows the usual machine-writing habits in either language: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes. Supports rewrite / detect / edit modes, register and context awareness, an optional voice, and a mandatory second-pass audit.
 ---
 
 # ben-adam (בן אדם)

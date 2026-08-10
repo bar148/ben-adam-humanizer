@@ -87,7 +87,9 @@ So a flag is a writing observation, not a verdict about a person. Never use one 
 
 ### Install
 
-**Claude / Cowork:** download [`ben-adam.skill`](ben-adam.skill) from this repo and save it as a skill.
+One build, every host. From 1.3.0 the skill names no vendor tool: it describes the capability it needs and gives a path that works when the host lacks it. Nothing to fork, nothing to convert.
+
+**Claude / Cowork:** download [`ben-adam.skill`](ben-adam.skill) and save it as a skill.
 
 **Claude Code:**
 
@@ -95,7 +97,15 @@ So a flag is a writing observation, not a verdict about a person. Never use one 
 git clone https://github.com/bar148/ben-adam-humanizer ~/.claude/skills/ben-adam
 ```
 
-**Manually:** copy `SKILL.md`, `references/`, and `scripts/` into any agent harness that supports skill-style instructions.
+**Codex CLI:**
+
+```bash
+git clone https://github.com/bar148/ben-adam-humanizer ~/.codex/skills/ben-adam
+```
+
+**ChatGPT (Skills):** upload `ben-adam.skill`, or point it at this repo.
+
+**Anything else:** copy `SKILL.md`, `references/`, and `scripts/` into any harness that reads skill-style instructions. `agents/openai.yaml` is optional metadata; hosts that do not know it ignore it.
 
 ### Usage
 
@@ -187,7 +197,9 @@ It also fires without an explicit request when text shows AI fingerprints: em-da
 
 ### התקנה
 
-**Claude / קוורק:** להוריד את [`ben-adam.skill`](ben-adam.skill) מהריפו ולשמור כסקיל.
+גרסה אחת לכל הפלטפורמות. מ-1.3.0 הסקיל לא מזכיר שום כלי של ספק מסוים: הוא מתאר את היכולת שהוא צריך ונותן דרך שעובדת גם כשהיא חסרה. אין מה לפצל ואין מה להמיר.
+
+**Claude / קוורק:** להוריד את [`ben-adam.skill`](ben-adam.skill) ולשמור כסקיל.
 
 **Claude Code:**
 
@@ -195,7 +207,15 @@ It also fires without an explicit request when text shows AI fingerprints: em-da
 git clone https://github.com/bar148/ben-adam-humanizer ~/.claude/skills/ben-adam
 ```
 
-**ידנית:** להעתיק את `SKILL.md`, `references/` ו-`scripts/` לכל סביבת סוכן שתומכת בהוראות בסגנון סקיל.
+**Codex CLI:**
+
+```bash
+git clone https://github.com/bar148/ben-adam-humanizer ~/.codex/skills/ben-adam
+```
+
+**ChatGPT (Skills):** להעלות את `ben-adam.skill`, או להפנות לריפו הזה.
+
+**כל השאר:** להעתיק את `SKILL.md`, `references/` ו-`scripts/` לכל סביבה שקוראת הוראות בסגנון סקיל. `agents/openai.yaml` הוא מטא-דאטה אופציונלי, וסביבות שלא מכירות אותו פשוט מתעלמות ממנו.
 
 ### שימוש
 

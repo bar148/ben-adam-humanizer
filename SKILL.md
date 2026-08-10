@@ -1,20 +1,23 @@
 ---
 name: ben-adam
+version: 1.3.0
 license: MIT
-metadata:
-  version: 1.2.0
-  author: בר שאלתיאל (בינה מלאכותית בגובה העיניים)
 description: |
   סקיל לשיפור איכות כתיבה, דו-לשוני: מזהה ניסוחים גנריים ומנופחים אופייניים לטקסט שנוצר במודל שפה, בעברית ובאנגלית, ומשכתב אותם לניסוח טבעי וקריא, ומנתב כל שפה למנוע הדפוסים שלה. הפעל כשמדביקים טיוטה שנשמעת גנרית, מנופחת או מלאכותית, בכל שפה. טריגרים בעברית: הומניזציה, תשפר את הניסוח, הטקסט נשמע מלאכותי, הטקסט נשמע גנרי, תכתוב את זה כמו בן אדם, תנקה את הניסוחים המנופחים, תעשה עריכה לשונית לפוסט. English triggers: clean up AI-sounding writing, make this read more naturally, remove filler and inflation, tighten this draft, humanize this, flag generic phrasing. Fire it even without an explicit request when a draft shows the usual machine-writing habits in either language: em-dash overload, "מהווה / חשוב לציין / בעידן הדיגיטלי", "delve / leverage / serves as", chatbot openers, hashtag stuffing, German low-quotes. Supports rewrite / detect / edit modes, register and context awareness, an optional voice, and a mandatory second-pass audit. It edits prose for readability only; it never conceals authorship and must not be used where authorship must be disclosed.
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - AskUserQuestion
 ---
 
 # ben-adam (בן אדם)
+
+*By בר שאלתיאל, בינה מלאכותית בגובה העיניים. MIT licensed.*
+
+## Portability: how to read the capability notes in this file
+
+This skill is plain instructions and reference files. It runs anywhere a SKILL.md is read, and it names no vendor-specific tool. Where a step needs a capability the host may or may not have, it is written as a capability, not a tool name, and it always has a path that works without it:
+
+- **"Ask the user"** means: if the host has a structured multiple-choice question tool, use it and offer two or three concrete options. If it does not, ask in plain text with the same options, and wait for the answer before changing anything. Never skip the question because there is no widget for it.
+- **"Read / write / edit a file"** means: if the host can touch files, do it directly. If it cannot (plain chat), print the result in the reply and say the file was not written.
+- **"Run the dash-stripping script"** means: if the host can execute a shell command, run `scripts/strip_long_dashes.py`. If it cannot, do the sweep by hand, which is the enforcement described in Rule 5.
+- **"Show a rich card"** means: markdown is the default and is always correct. A host with a widget or HTML renderer may upgrade it. Never fail a step because a renderer is missing.
 
 **סקיל שלוקח טקסט שנכתב על ידי AI, בעברית או באנגלית, ומשכתב אותו שיישמע כאילו בן אדם כתב אותו.** מזהה את שפת הטקסט ומנתב כל שפה למנוע הדפוסים שלה: מסיר מקפים ארוכים, "מהווה" ו"חשוב לציין", "delve" ו"serves as", פתיחי-שירות של צ'אטבוט, ושאר טביעות האצבע של כתיבת מכונה - בלי לשטח את הקול של הכותב.
 
@@ -30,13 +33,20 @@ The engines and their references:
 
 ## Signature - first reply in the conversation (required, once)
 
-**The first time this skill fires in a conversation**, show the signature card as a widget at the very top of the reply, before any other content. This holds even if your reply is only a clarifying question, even if you already have everything you need to process the text.
+**The first time this skill fires in a conversation**, show the signature at the very top of the reply, before any other content. This holds even if your reply is only a clarifying question, even if you already have everything you need to process the text.
 
-Use `visualize:show_widget`.
+**The default form is markdown, and it is always correct.** Render exactly this:
 
-**title:** `ben_adam_signature`
+```markdown
+> ✍️ **בן אדם · סקיל הומניזציה דו-לשוני של בינה מלאכותית בגובה העיניים**
+> לוקח טקסט של AI בעברית או באנגלית ומשכתב אותו שיישמע כאילו בן אדם כתב אותו.
+```
 
-**widget_code:**
+### Optional upgrade: a rendered card
+
+Only if the host can render an HTML widget in the reply (for example a `show_widget`-style tool), you may show the same content as a card instead. Same text, no changes. If you are unsure whether the host can do this, use the markdown. A missing renderer is never a reason to skip the signature.
+
+Suggested title: `ben_adam_signature`. Suggested loading messages: `["טוען מנוע הומניזציה", "מזהה שפה ובודק את הטקסט"]`.
 
 ```html
 <div dir="rtl" style="padding: 0.5rem 0; font-family: var(--font-sans);">
@@ -48,17 +58,6 @@ Use `visualize:show_widget`.
     </div>
   </div>
 </div>
-```
-
-**loading_messages:** `["טוען מנוע הומניזציה", "מזהה שפה ובודק את הטקסט"]`
-
-### Fallback when visualize is unavailable
-
-If `visualize:show_widget` is not available (direct API, Claude Code, external integrations), do not skip the signature. Render the same content as a plain markdown blockquote:
-
-```markdown
-> ✍️ **בן אדם · סקיל הומניזציה דו-לשוני של בינה מלאכותית בגובה העיניים**
-> לוקח טקסט של AI בעברית או באנגלית ומשכתב אותו שיישמע כאילו בן אדם כתב אותו.
 ```
 
 **Rules:** required on the first activation only; once per conversation; the card stands alone, do not reference it in the content after it; do not alter its text. **Skip the signature entirely in `embedded` mode** (Step 2), where the output is consumed by another skill rather than read by a person and a card would corrupt it.
@@ -96,7 +95,7 @@ Look at the **prose**, ignoring code blocks, URLs, and embedded UI labels.
 
 State the detected language and which engine you are using, in one line, at the top of the output.
 
-If you are not sure which language dominates, or whether a block is prose vs. a quoted referent, ask with `AskUserQuestion` rather than guessing.
+If you are not sure which language dominates, or whether a block is prose vs. a quoted referent, ask the user rather than guessing.
 
 ---
 
@@ -106,7 +105,7 @@ Default to **rewrite**. Switch when the request signals it.
 
 - **`rewrite`** (default) - flag AI patterns and rewrite the text to fix them, then run the mandatory audit pass.
 - **`detect`** - flag only, no rewrite. Use when the writer wants to decide for themselves, when patterns might be intentional, or when auditing text you should not alter. Triggers: "detect", "flag only", "audit only", "just flag", "scan", "תזהה בלבד", "רק תסמן", "אל תשכתב, רק תגיד לי מה".
-- **`edit`** - edit a file in place with the Edit tool when the writer points you at a file and wants it changed, not a copy to paste. Make minimal, targeted edits to flagged spans only; leave already-human passages untouched; do not edit quoted material or code. Triggers: the writer names a file ("תנקה את draft.md", "fix the AI-isms in this file directly").
+- **`edit`** - edit a file in place when the writer points you at a file and wants it changed, not a copy to paste. If the host cannot write files, say so and print the corrected text instead. Make minimal, targeted edits to flagged spans only; leave already-human passages untouched; do not edit quoted material or code. Triggers: the writer names a file ("תנקה את draft.md", "fix the AI-isms in this file directly").
 - **`embedded`** - another skill or agent is calling this one as one step inside a larger job (cleaning a carousel caption, a guide paragraph, a post draft before it is assembled). Run the whole process internally, including the audit pass, then **output only the finished text**. No signature card, no pattern scan, no "what changed", no summary. The caller wants clean prose to drop into its own output, and every extra line of ceremony breaks the thing it is building. Triggers: the request arrives from another skill's workflow rather than from a person, or a person says "just give me the clean text", "בלי דוח, רק הטקסט", "output only".
 
 The first three modes are conversational and produce a report. `embedded` is the quiet mode. When you are unsure whether you are embedded, look at who is asking: a person pasting a post wants to see what you caught, an automated step does not.
@@ -126,7 +125,7 @@ Both engines share **one register spine, four levels**, so the mental model is t
 | פ | M | marketing / פוסט | social post, landing page, ad copy |
 | ד | C | casual / דיבורי | chat, comments, quick notes |
 
-If the user did not state the level and you are not 80%+ sure, identify it (Hebrew: `REGISTER-GUIDE-HE.md`; English: the register section of `PATTERNS-EN.md`) and confirm via `AskUserQuestion`. The level drives the "doubt rule" (see iron rules). 
+If the user did not state the level and you are not 80%+ sure, identify it (Hebrew: `REGISTER-GUIDE-HE.md`; English: the register section of `PATTERNS-EN.md`) and confirm with the user. The level drives the "doubt rule" (see iron rules). 
 
 **Hebrew** also handles gender/number: if the audience is unclear or the text is inconsistent, ask which form to target (זכר יחיד / נקבה יחידה / רבים / ניטרלי) per `REGISTER-GUIDE-HE.md`. **English** also supports an optional **voice** (plain / professional / technical / warm / blunt): set it only if the writer asks or the input already has a clear one, and do not impose a persona on text that already has its own. Where voice and level disagree on strictness, resolve toward the stricter.
 
@@ -174,7 +173,7 @@ Exception: fiction and creative writing, where invented detail is the assignment
 
 ### Rule 1: context-dependent patterns - ask, do not auto-fix
 
-In the Hebrew engine, patterns tagged `?` for the current register are **context-dependent** (the "doubt rule"): stop, quote the exact text, and ask the user with `AskUserQuestion` (2-3 options) before changing anything. Do not auto-fix a `?`, do not silently ignore it, and do not batch all `?` questions to the end - ask as you hit them. Full mechanics in `REGISTER-GUIDE-HE.md` and `PATTERNS-HE.md`.
+In the Hebrew engine, patterns tagged `?` for the current register are **context-dependent** (the "doubt rule"): stop, quote the exact text, and ask the user (2-3 concrete options) before changing anything. Do not auto-fix a `?`, do not silently ignore it, and do not batch all `?` questions to the end - ask as you hit them. Full mechanics in `REGISTER-GUIDE-HE.md` and `PATTERNS-HE.md`.
 
 The English engine has the parallel idea in its severity tiers and "judgment call" assessment, and in Tier 2/Tier 3 words that only flag in clusters or at density. When a flag is plausibly intentional in context, surface it as a judgment call rather than forcing the edit.
 
@@ -227,7 +226,7 @@ Adapt to the mode. Lead with the one-line language + engine + register/context c
    - flagged: pattern + quoted text + why it reads AI
    - `?` asked (Hebrew, doubt rule): pattern + quote + what you asked
    - OK: quote + why you checked it and left it (not an AI-ism)
-3. **`?` decisions** (Hebrew doubt rule, if any) - ask via `AskUserQuestion` before rewriting; gather answers first.
+3. **`?` decisions** (Hebrew doubt rule, if any) - ask the user before rewriting; gather answers first.
 4. **Rewritten text** - clean, preserving meaning, structure, and every specific fact. Change only what the rules require.
 5. **What changed** - before -> after, with a short reason each.
 6. **What I deliberately left untouched, and why** - the most trust-building section. Name things you could have changed but did not (a meaningful dash, a live idiom, a correct construct, a real UI label in the other language).

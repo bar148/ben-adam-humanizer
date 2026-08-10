@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.0
+
+Portability pass. The skill now installs and runs unchanged on any host that reads a `SKILL.md`, not just Claude. Not one line of the Hebrew or English engines changed.
+
+The problem: a Codex user could not install 1.2.0. The frontmatter carried Claude-only keys, and the instructions named Claude tools directly (`AskUserQuestion`, `Bash`, `visualize:show_widget`), so on another host those steps had nothing to bind to.
+
+**Frontmatter reduced to the portable set.** Now `name`, `version`, `license`, `description`. The nested `metadata:` map is gone and the author line moved into the body. `allowed-tools` is gone: it listed Claude tool names, and without it a host simply uses whatever it has.
+
+**Tools replaced by capabilities.** Every step that needed a host feature now describes the feature and gives a path that works without it. A new "Portability" section at the top of `SKILL.md` states the four rules once:
+
+- *Ask the user*: use a structured question tool if the host has one, otherwise ask in plain text with the same two or three options. Never skip the question for lack of a widget.
+- *Read / write / edit a file*: do it if the host can, otherwise print the result and say the file was not written.
+- *Run the dash-stripping script*: run it if a shell exists, otherwise do the manual sweep, which was already Rule 5's enforcement.
+- *Show a rich card*: markdown is the default and always correct; a renderer is an optional upgrade.
+
+**The signature card is markdown-first.** The HTML version was the primary and markdown was labelled a fallback. That is now inverted: markdown is what the skill renders, and the card is an explicit optional upgrade for hosts that can draw one. The text is identical either way.
+
+**Added `agents/openai.yaml`** with `interface` and `policy` blocks, per the Codex skill layout.
+
 ## 1.2.0
 
 Scope and framing pass. No pattern was added, removed, or changed. What changed is why each one is there, and what the skill says when someone asks it for the wrong thing.
